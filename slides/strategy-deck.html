@@ -1,0 +1,1328 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CampusFest Bengaluru — Attendee Growth Strategy (Refined)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #112233;
+        --navy-deep: #0c1826;
+        --navy-border: #243b53;
+        --ivory: #faf9f5;
+        --paper: #ffffff;
+        --rule: #e2dfd7;
+        --rule-strong: #cbd5e1;
+        --ink: #112233;
+        --ink-2: #334155;
+        --muted: #64748b;
+        --lime: #a3e635;
+        --teal: #0f766e;
+        --mint: #e7f6ef;
+        --green: #15803d;
+        --blue: #1d4ed8;
+        --amber: #b45309;
+        --crimson: #be123c;
+        --rose-bg: #fff1f2;
+      }
+
+      @page {
+        size: 13.333in 7.5in;
+        margin: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html,
+      body {
+        background: #d6d3cd;
+        font-family: "Public Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        color: var(--ink);
+      }
+
+      @media screen {
+        body {
+          padding: 24px 0;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 24px;
+        }
+        .slide {
+          box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+        }
+      }
+
+      @media print {
+        body {
+          background: none;
+          padding: 0;
+        }
+        .slide {
+          box-shadow: none;
+        }
+      }
+
+      .slide {
+        width: 13.333in;
+        height: 7.5in;
+        background: var(--ivory);
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        page-break-after: always;
+        break-after: page;
+      }
+
+      .slide:last-child {
+        page-break-after: auto;
+        break-after: auto;
+      }
+
+      .mono {
+        font-family: "JetBrains Mono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .display {
+        font-family: "Plus Jakarta Sans", sans-serif;
+      }
+
+      /* ======================================================= */
+      /* FULL-BLEED EXECUTIVE HERO HEADER                        */
+      /* ======================================================= */
+      .hero-band {
+        background: linear-gradient(135deg, var(--navy) 0%, #162b40 100%);
+        color: #f8fafc;
+        padding: 0.30in 0.56in 0.26in 0.56in;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 28px;
+        border-bottom: 3px solid var(--teal);
+        flex-shrink: 0;
+      }
+
+      .hero-left {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .hero-kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.5px;
+        font-weight: 700;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        color: var(--lime);
+        margin-bottom: 5px;
+      }
+
+      .hero-title {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 27px;
+        font-weight: 800;
+        letter-spacing: -0.025em;
+        line-height: 1.12;
+        color: #ffffff;
+      }
+
+      .hero-sub {
+        font-size: 11px;
+        color: #cbd5e1;
+        margin-top: 6px;
+        line-height: 1.35;
+      }
+
+      .hero-kpis {
+        display: flex;
+        align-items: stretch;
+        gap: 24px;
+        flex-shrink: 0;
+      }
+
+      .hero-kpi {
+        padding-left: 22px;
+        border-left: 1px solid var(--navy-border);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .hero-kpi:first-child {
+        padding-left: 0;
+        border-left: none;
+      }
+
+      .hero-kpi-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.8px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #94a3b8;
+        margin-bottom: 2px;
+      }
+
+      .hero-kpi-val {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.05;
+        color: #ffffff;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .hero-kpi.lime .hero-kpi-val {
+        color: var(--lime);
+      }
+
+      .hero-kpi-sub {
+        font-size: 9.5px;
+        color: #cbd5e1;
+        margin-top: 3px;
+        font-family: "JetBrains Mono", monospace;
+      }
+
+      /* ======================================================= */
+      /* BODY CANVAS & FOOTER                                    */
+      /* ======================================================= */
+      .slide-canvas {
+        flex: 1;
+        min-height: 0;
+        padding: 0.28in 0.56in 0.22in 0.56in;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 14px;
+      }
+
+      .slide-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 7px;
+        border-top: 1px solid var(--rule);
+        font-size: 9px;
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+
+      .slide-num {
+        font-family: "JetBrains Mono", monospace;
+        font-weight: 700;
+        color: var(--ink);
+        font-size: 9.5px;
+      }
+
+      .sec-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 8px;
+      }
+
+      .sec-title {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 16.5px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+      }
+
+      .sec-tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.8px;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--teal);
+      }
+
+      .micro-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.8px;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        color: var(--teal);
+        margin-bottom: 5px;
+      }
+
+      /* Bottom 2- or 3-col editorial strips with clean teal top rule */
+      .bottom-strip-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 28px;
+        padding-top: 10px;
+        border-top: 1.5px solid var(--teal);
+        flex-shrink: 0;
+      }
+
+      .bottom-strip-3 {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr 1fr;
+        gap: 22px;
+        padding-top: 10px;
+        border-top: 1.5px solid var(--teal);
+        flex-shrink: 0;
+      }
+
+      .strip-copy {
+        font-size: 9.8px;
+        line-height: 1.45;
+        color: var(--ink-2);
+      }
+
+      .strip-copy strong {
+        color: var(--ink);
+      }
+
+      /* ======================================================= */
+      /* SLIDE 1 SPECIFIC                                        */
+      /* ======================================================= */
+      .s1-grid {
+        display: grid;
+        grid-template-columns: 0.96fr 1.08fr;
+        gap: 34px;
+        flex: 1;
+        min-height: 0;
+        align-items: stretch;
+      }
+
+      .s1-left,
+      .s1-right {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 0;
+      }
+
+      .city-intro {
+        font-size: 10.6px;
+        line-height: 1.45;
+        color: var(--ink-2);
+        margin-bottom: 10px;
+      }
+
+      .cluster-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        padding: 9px 0;
+        border-top: 1px solid var(--rule);
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .cluster-cell {
+        border-left: 2px solid var(--teal);
+        padding-left: 8px;
+      }
+
+      .cluster-name {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 10.2px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .cluster-vol {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9.2px;
+        font-weight: 700;
+        color: var(--teal);
+        margin: 1px 0 2px 0;
+      }
+
+      .cluster-meta {
+        font-size: 8.8px;
+        color: var(--muted);
+        line-height: 1.32;
+      }
+
+      .audit-box {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+      }
+
+      .leak-callout {
+        background: var(--rose-bg);
+        border-left: 3px solid var(--crimson);
+        padding: 7px 11px;
+        font-size: 9.5px;
+        line-height: 1.4;
+        color: #881337;
+        border-radius: 0 4px 4px 0;
+      }
+
+      /* Clean editorial funnel table */
+      table.funnel-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10.7px;
+      }
+
+      table.funnel-table th {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.6px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding: 0 8px 8px 8px;
+        border-bottom: 1.5px solid var(--ink);
+        text-align: left;
+      }
+
+      table.funnel-table th.num,
+      table.funnel-table td.num {
+        text-align: right;
+        font-family: "JetBrains Mono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      table.funnel-table td {
+        padding: 10px 8px;
+        border-bottom: 1px solid var(--rule);
+        color: var(--ink-2);
+        vertical-align: middle;
+      }
+
+      table.funnel-table td.stage-name {
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      table.funnel-table td.driver {
+        font-size: 9.2px;
+        color: var(--muted);
+      }
+
+      table.funnel-table tr.highlight-row td {
+        background: var(--mint);
+        color: var(--teal);
+        font-weight: 700;
+        border-top: 1.5px solid var(--teal);
+        border-bottom: 1.5px solid var(--teal);
+        padding: 10px 8px;
+      }
+
+      table.funnel-table tr.cac-row td {
+        background: #f3f1ea;
+        color: var(--ink);
+        font-weight: 600;
+        border-bottom: none;
+        padding: 8px 8px;
+      }
+
+      /* ======================================================= */
+      /* SLIDE 2 SPECIFIC                                        */
+      /* ======================================================= */
+      .shift-bar-wrap {
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        padding: 9px 14px;
+        display: grid;
+        grid-template-columns: 1fr 24px 1fr;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+
+      .shift-label-row {
+        display: flex;
+        justify-content: space-between;
+        font-size: 9.2px;
+        font-weight: 700;
+        margin-bottom: 5px;
+      }
+
+      .stacked-track {
+        height: 15px;
+        border-radius: 4px;
+        overflow: hidden;
+        display: flex;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.2px;
+        font-weight: 700;
+        line-height: 15px;
+      }
+
+      .seg-trust {
+        background: var(--teal);
+        color: #ffffff;
+        padding: 0 8px;
+        white-space: nowrap;
+      }
+
+      .seg-cold {
+        background: #e11d48;
+        color: #ffffff;
+        padding: 0 8px;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .seg-warm {
+        background: #94a3b8;
+        color: #ffffff;
+        padding: 0 6px;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .shift-arrow {
+        text-align: center;
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        color: var(--teal);
+      }
+
+      table.bets-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 10px;
+      }
+
+      table.bets-table th {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--muted);
+        text-align: left;
+        padding: 7px 8px;
+        border-bottom: 1.5px solid var(--ink);
+      }
+
+      table.bets-table th.num,
+      table.bets-table td.num {
+        text-align: right;
+        font-family: "JetBrains Mono", monospace;
+        font-variant-numeric: tabular-nums;
+      }
+
+      table.bets-table td {
+        padding: 11px 8px;
+        border-bottom: 1px solid var(--rule);
+        vertical-align: top;
+        line-height: 1.4;
+        color: var(--ink-2);
+      }
+
+      table.bets-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      table.bets-table tr.cut-row td {
+        background: var(--rose-bg);
+      }
+
+      .bet-title {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 10.9px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-bottom: 2.5px;
+      }
+
+      .score-bar-track {
+        width: 34px;
+        height: 4px;
+        background: #e2dfd7;
+        border-radius: 99px;
+        overflow: hidden;
+        margin-left: auto;
+        margin-top: 3px;
+      }
+
+      .score-bar-fill {
+        height: 100%;
+        border-radius: 99px;
+        background: var(--teal);
+      }
+
+      .verdict-pill {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.2px;
+        font-weight: 700;
+        padding: 2px 6px;
+        border-radius: 3px;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        white-space: nowrap;
+      }
+
+      .pill-green {
+        background: var(--mint);
+        color: var(--teal);
+      }
+      .pill-blue {
+        background: #dbeafe;
+        color: #1e40af;
+      }
+      .pill-amber {
+        background: #fef3c7;
+        color: #92400e;
+      }
+      .pill-red {
+        background: #ffe4e6;
+        color: var(--crimson);
+      }
+
+      .score-badge {
+        display: inline-block;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      /* ======================================================= */
+      /* SLIDE 3 SPECIFIC                                        */
+      /* ======================================================= */
+      .gates-wrap {
+        border: 1px solid var(--rule);
+        border-radius: 6px;
+        overflow: hidden;
+        background: var(--paper);
+      }
+
+      table.gates-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 9.9px;
+      }
+
+      table.gates-table th {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.5px;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: #e2e8f0;
+        background: var(--navy);
+        text-align: left;
+        padding: 9px 10px;
+      }
+
+      table.gates-table td {
+        padding: 10.5px 10px;
+        border-bottom: 1px solid var(--rule);
+        vertical-align: top;
+        line-height: 1.42;
+        color: var(--ink-2);
+        background: var(--paper);
+      }
+
+      table.gates-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      table.gates-table tr:nth-child(even) td {
+        background: #f8f7f3;
+      }
+
+      .gate-bet {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 10.5px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+
+      .gate-risk {
+        font-size: 8.9px;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+
+      .tag-win {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.6px;
+        font-weight: 700;
+        color: var(--teal);
+      }
+
+      .tag-fail {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.6px;
+        font-weight: 700;
+        color: var(--crimson);
+      }
+
+      .loop-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        flex-shrink: 0;
+      }
+
+      .loop-step {
+        background: var(--paper);
+        border: 1px solid var(--rule);
+        border-top: 3px solid var(--teal);
+        border-radius: 6px;
+        padding: 12px 13px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 8px;
+      }
+
+      .loop-step.dark {
+        background: var(--navy);
+        border-color: var(--navy);
+        border-top: 3px solid var(--lime);
+        color: #f8fafc;
+      }
+
+      .loop-kicker {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.6px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        color: var(--teal);
+        margin-bottom: 4px;
+      }
+
+      .loop-step.dark .loop-kicker {
+        color: var(--lime);
+      }
+
+      .loop-title {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        font-size: 11.6px;
+        font-weight: 800;
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
+
+      .loop-step.dark .loop-title {
+        color: #ffffff;
+      }
+
+      .loop-desc {
+        font-size: 9.5px;
+        line-height: 1.44;
+        color: var(--ink-2);
+      }
+
+      .loop-step.dark .loop-desc {
+        color: #cbd5e1;
+      }
+
+      .loop-out {
+        padding-top: 6px;
+        border-top: 1px solid var(--rule);
+        font-family: "JetBrains Mono", monospace;
+        font-size: 8.4px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+
+      .loop-step.dark .loop-out {
+        border-top-color: var(--navy-border);
+        color: var(--lime);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- =================================================================== -->
+    <!-- SLIDE 01: TARGETS, CITY SELECTION & QUANTITATIVE FUNNEL MODEL       -->
+    <!-- =================================================================== -->
+    <section class="slide" id="slide-1">
+      <header class="hero-band">
+        <div class="hero-left">
+          <div class="hero-kicker">CampusFest Bengaluru · Challenge A · Targets &amp; Model</div>
+          <h1 class="hero-title">Grow verified festival attendance</h1>
+          <p class="hero-sub">
+            Ritesh Maurya &nbsp;·&nbsp; RISA Labs Growth APM Assignment &nbsp;·&nbsp; Reallocate cold paid burn into Bengaluru's club &amp; referral loops
+          </p>
+        </div>
+        <div class="hero-kpis">
+          <div class="hero-kpi">
+            <div class="hero-kpi-label">2025 Actual</div>
+            <div class="hero-kpi-val">2,050</div>
+            <div class="hero-kpi-sub">₹2.74L · ₹133.7 CAC</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="hero-kpi-label">Base Target</div>
+            <div class="hero-kpi-val">3,479</div>
+            <div class="hero-kpi-sub">+69.7% · ₹3.50L · ₹100.6 CAC</div>
+          </div>
+          <div class="hero-kpi lime">
+            <div class="hero-kpi-label">Stretch Target</div>
+            <div class="hero-kpi-val">4,710</div>
+            <div class="hero-kpi-sub">+129.8% · ₹4.20L · ₹89.2 CAC</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="slide-canvas">
+        <div class="s1-grid">
+          <!-- Left Column: City Thesis + Channel CAC Audit -->
+          <div class="s1-left">
+            <div>
+              <div class="sec-head">
+                <h2 class="sec-title">Bengaluru, India</h2>
+                <span class="sec-tag">420k+ UG/PG · 280+ Colleges</span>
+              </div>
+              <p class="city-intro">
+                Metro-linked campus clusters amplify our top 2025 performers—<strong>College Partnerships (91.7% show-up)</strong> and <strong>Student Referrals (₹69.1 CAC)</strong>—delivering 1.7×–2.3× turnout without linear spend growth.
+              </p>
+              <div class="cluster-row">
+                <div class="cluster-cell">
+                  <div class="cluster-name">South &amp; E-City</div>
+                  <div class="cluster-vol">~145k students</div>
+                  <div class="cluster-meta">IIIT-B, RVCE, PES, Christ, BMSCE · Green/Yellow Metro</div>
+                </div>
+                <div class="cluster-cell">
+                  <div class="cluster-name">Central &amp; North</div>
+                  <div class="cluster-vol">~135k students</div>
+                  <div class="cluster-meta">IISc, MSRIT, St. Joseph's, MCC, Jain · Purple/Green</div>
+                </div>
+                <div class="cluster-cell">
+                  <div class="cluster-name">East Tech &amp; Design</div>
+                  <div class="cluster-vol">~90k students</div>
+                  <div class="cluster-meta">NIFT, CMRIT, New Horizon + indie tech groups</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="audit-box">
+              <div>
+                <div class="sec-head" style="margin-bottom: 4px; margin-top: 4px;">
+                  <span class="micro-label" style="margin-bottom: 0;">2025 Baseline Audit: CAC &amp; Show-Up by Channel</span>
+                  <span class="mono" style="font-size: 8.5px; color: var(--muted);">External · 26 dupes removed</span>
+                </div>
+                <svg viewBox="0 0 515 212" width="100%" height="205" style="display: block;">
+                  <!-- Track Headers -->
+                  <text x="114" y="13" font-family="JetBrains Mono" font-size="7.8" fill="#64748b">VERIFIED CAC (INR)</text>
+                  <text x="352" y="13" font-family="JetBrains Mono" font-size="7.8" fill="#64748b">CAC · SHOW-UP · VOL</text>
+
+                  <!-- Grid & Threshold Guides: Scale <= ₹110 (x=185.5), Stop > ₹200 (x=244), 0.65 px/INR -->
+                  <line x1="114" y1="20" x2="114" y2="191" stroke="#cbd5e1" stroke-width="1" />
+                  <line x1="185.5" y1="20" x2="185.5" y2="191" stroke="#0f766e" stroke-width="1" stroke-dasharray="3 3" opacity="0.7" />
+                  <line x1="244" y1="20" x2="244" y2="191" stroke="#be123c" stroke-width="1" stroke-dasharray="3 3" opacity="0.7" />
+                  <line x1="6" y1="139" x2="509" y2="139" stroke="#e2dfd7" stroke-width="1" stroke-dasharray="2 2" />
+
+                  <!-- C05 Referrals ₹69.1 (w=45) -->
+                  <text x="108" y="35" text-anchor="end" font-size="9.5" fill="#112233" font-weight="600">C05 Referrals</text>
+                  <rect x="114" y="23" width="45" height="15" rx="2.5" fill="#0f766e" />
+                  <text x="352" y="35" font-family="JetBrains Mono" font-size="8.8" fill="#0f766e" font-weight="700">₹69.1  · 85.9% · 275 vis</text>
+
+                  <!-- C06 Organic ₹71.8 (w=47) -->
+                  <text x="108" y="58" text-anchor="end" font-size="9.5" fill="#112233" font-weight="600">C06 Organic</text>
+                  <rect x="114" y="46" width="47" height="15" rx="2.5" fill="#15803d" />
+                  <text x="352" y="58" font-family="JetBrains Mono" font-size="8.8" fill="#112233">₹71.8  · 86.7% · 195 vis</text>
+
+                  <!-- C04 College Partners ₹80.5 (w=52) -->
+                  <text x="108" y="81" text-anchor="end" font-size="9.5" fill="#112233" font-weight="600">C04 College Partners</text>
+                  <rect x="114" y="69" width="52" height="15" rx="2.5" fill="#0f766e" />
+                  <text x="352" y="81" font-family="JetBrains Mono" font-size="8.8" fill="#0f766e" font-weight="700">₹80.5  · 91.7% · 385 vis</text>
+
+                  <!-- C07 Communities ₹97.0 (w=63) -->
+                  <text x="108" y="104" text-anchor="end" font-size="9.5" fill="#112233" font-weight="600">C07 Communities</text>
+                  <rect x="114" y="92" width="63" height="15" rx="2.5" fill="#16a34a" />
+                  <text x="352" y="104" font-family="JetBrains Mono" font-size="8.8" fill="#112233">₹97.0  · 89.2% · 165 vis</text>
+
+                  <!-- C01 Ambassadors ₹107.7 (w=70) -->
+                  <text x="108" y="127" text-anchor="end" font-size="9.5" fill="#112233" font-weight="600">C01 Ambassadors</text>
+                  <rect x="114" y="115" width="70" height="15" rx="2.5" fill="#2563eb" />
+                  <text x="352" y="127" font-family="JetBrains Mono" font-size="8.8" fill="#112233">₹107.7 · 81.3% · 390 vis</text>
+
+                  <!-- C02 Paid Social ₹273.5 (w=178) -->
+                  <text x="108" y="156" text-anchor="end" font-size="9.5" fill="#be123c" font-weight="700">C02 Paid Social</text>
+                  <rect x="114" y="144" width="178" height="15" rx="2.5" fill="#e11d48" />
+                  <text x="352" y="156" font-family="JetBrains Mono" font-size="8.8" fill="#be123c" font-weight="700">₹273.5 · 58.6% · 117 opt-out</text>
+
+                  <!-- C03 Creators ₹337.1 (w=219) -->
+                  <text x="108" y="179" text-anchor="end" font-size="9.5" fill="#be123c" font-weight="700">C03 Creators</text>
+                  <rect x="114" y="167" width="219" height="15" rx="2.5" fill="#9f1239" />
+                  <text x="352" y="179" font-family="JetBrains Mono" font-size="8.8" fill="#be123c" font-weight="700">₹337.1 · 60.3% · 43 opt-out</text>
+
+                  <!-- Axis Footer -->
+                  <text x="114" y="205" font-family="JetBrains Mono" font-size="7.8" fill="#64748b">₹0</text>
+                  <text x="185.5" y="205" text-anchor="middle" font-family="JetBrains Mono" font-size="7.8" fill="#0f766e" font-weight="700">Scale ≤₹110</text>
+                  <text x="244" y="205" text-anchor="middle" font-family="JetBrains Mono" font-size="7.8" fill="#be123c" font-weight="700">Stop &gt;₹200</text>
+                  <text x="335" y="205" text-anchor="end" font-family="JetBrains Mono" font-size="7.8" fill="#64748b">₹340</text>
+                </svg>
+              </div>
+              <div class="leak-callout">
+                <strong>Smoking Gun Leak:</strong> Paid Social (₹93k) + Creators (₹59k) burned <strong>55.5% of spend (₹1.52L)</strong> for just <strong>25.1% of visitors (515)</strong> and <strong>70% of opt-outs (160/229)</strong>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Clean Editorial Quantitative Funnel Table -->
+          <div class="s1-right">
+            <div>
+              <div class="sec-head">
+                <h2 class="sec-title">From leads to verified attendance</h2>
+                <span class="sec-tag">External Population Only</span>
+              </div>
+              <table class="funnel-table">
+                <thead>
+                  <tr>
+                    <th style="width: 31%;">Funnel Stage</th>
+                    <th class="num" style="width: 14%;">2025</th>
+                    <th class="num" style="width: 15%;">Base</th>
+                    <th class="num" style="width: 15%;">Stretch</th>
+                    <th style="width: 25%;">Key Driver</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="stage-name">Marketing spend (net)</td>
+                    <td class="num">₹2,74,000</td>
+                    <td class="num">₹3,50,000</td>
+                    <td class="num" style="color: var(--teal); font-weight: 700;">₹4,20,000</td>
+                    <td class="driver">Net of -₹6.5k credits</td>
+                  </tr>
+                  <tr>
+                    <td class="stage-name">High-trust spend share</td>
+                    <td class="num">44.5%</td>
+                    <td class="num" style="color: var(--teal); font-weight: 700;">82.0%</td>
+                    <td class="num" style="color: var(--teal); font-weight: 700;">88.0%</td>
+                    <td class="driver">Cut cold paid &gt;65%</td>
+                  </tr>
+                  <tr>
+                    <td class="stage-name">Identified external leads</td>
+                    <td class="num">3,625</td>
+                    <td class="num">5,587</td>
+                    <td class="num">6,887</td>
+                    <td class="driver">₹58 trust vs ₹98 paid</td>
+                  </tr>
+                  <tr>
+                    <td class="stage-name">Completed registrations</td>
+                    <td class="num">2,800 <span style="color:var(--muted); font-size:9px;">(77%)</span></td>
+                    <td class="num">4,470 <span style="color:var(--muted); font-size:9px;">(80%)</span></td>
+                    <td class="num">5,716 <span style="color:var(--muted); font-size:9px;">(83%)</span></td>
+                    <td class="driver">3-field mobile squad form</td>
+                  </tr>
+                  <tr>
+                    <td class="stage-name">Confirmed registrations</td>
+                    <td class="num">2,500 <span style="color:var(--muted); font-size:9px;">(89%)</span></td>
+                    <td class="num">4,023 <span style="color:var(--muted); font-size:9px;">(90%)</span></td>
+                    <td class="num">5,259 <span style="color:var(--muted); font-size:9px;">(92%)</span></td>
+                    <td class="driver">Instant WhatsApp pass</td>
+                  </tr>
+                  <tr>
+                    <td class="stage-name">Registered check-ins</td>
+                    <td class="num">1,925 <span style="color:var(--muted); font-size:9px;">(77%)</span></td>
+                    <td class="num">3,299 <span style="color:var(--muted); font-size:9px;">(82%)</span></td>
+                    <td class="num">4,470 <span style="color:var(--muted); font-size:9px;">(85%)</span></td>
+                    <td class="driver">Club squads + shuttles</td>
+                  </tr>
+                  <tr>
+                    <td class="stage-name">Verified walk-ins</td>
+                    <td class="num">125</td>
+                    <td class="num">180</td>
+                    <td class="num">240</td>
+                    <td class="driver">Same-day campus buzz</td>
+                  </tr>
+                  <tr class="highlight-row">
+                    <td>Total verified attendees</td>
+                    <td class="num">2,050</td>
+                    <td class="num">3,479</td>
+                    <td class="num">4,710</td>
+                    <td style="font-size: 9.2px;">+70% Base / +130% Stretch</td>
+                  </tr>
+                  <tr class="cac-row">
+                    <td>Blended CAC per visitor</td>
+                    <td class="num">₹133.7</td>
+                    <td class="num">₹100.6</td>
+                    <td class="num" style="color: var(--teal);">₹89.2</td>
+                    <td class="driver">20% dim. returns factored</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 2-Column Editorial Strip -->
+        <div class="bottom-strip-2">
+          <div>
+            <div class="micro-label">Capacity &amp; Gate Throughput</div>
+            <p class="strip-copy">
+              4,000 daily gate cap yields <strong>5,500 unique 2-day capacity</strong> (35.4% repeat rate: 1,430 D1 + 1,345 D2 − 725 repeat). Stretch (4,710) sits at <strong>85.6% load</strong>; 6 QR + 2 fallback lanes fix 2025's 305 manual scans.
+            </p>
+          </div>
+          <div>
+            <div class="micro-label">Data Hygiene &amp; Analytical Guardrails</div>
+            <p class="strip-copy">
+              Filtered to 3,625 external leads (26 import retries + 60 internal/staff/test removed). Daily <span class="mono">reported_reach</span> is never summed; attribution is treated as observational.
+            </p>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Ritesh Maurya · CampusFest Bengaluru Growth Strategy · Grounded in Deduplicated Attendee Dataset (2025)</span>
+          <span class="slide-num">1 / 3</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 02: FIVE RANKED BETS, RESOURCE ALLOCATION & TRADEOFFS         -->
+    <!-- =================================================================== -->
+    <section class="slide" id="slide-2">
+      <header class="hero-band">
+        <div class="hero-left">
+          <div class="hero-kicker">CampusFest Bengaluru · Challenge A · Bets &amp; Tradeoffs</div>
+          <h1 class="hero-title">Where we place our bets</h1>
+          <p class="hero-sub">
+            Weighted ICE + Capital Efficiency (30% Impact · 25% Confidence · 15% Ease · 30% Capital Efficiency)
+          </p>
+        </div>
+        <div class="hero-kpis">
+          <div class="hero-kpi">
+            <div class="hero-kpi-label">Base Budget</div>
+            <div class="hero-kpi-val">₹3.50L</div>
+            <div class="hero-kpi-sub">81.4% in high-trust loops</div>
+          </div>
+          <div class="hero-kpi lime">
+            <div class="hero-kpi-label">Net Projected</div>
+            <div class="hero-kpi-val">3,479</div>
+            <div class="hero-kpi-sub">+3,800 gross · ~8.5% overlap</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="slide-canvas" style="gap: 10px;">
+        <!-- Visual Budget Reallocation Comparison Bar -->
+        <div class="shift-bar-wrap">
+          <div>
+            <div class="shift-label-row">
+              <span style="color: var(--muted);">2025 ACTUAL MIX (₹2.74L)</span>
+              <span class="mono" style="color: var(--crimson);">55.5% Cold Paid Leak</span>
+            </div>
+            <div class="stacked-track">
+              <div class="seg-trust" style="width: 44.5%;">44.5% High-Trust (₹1.22L)</div>
+              <div class="seg-cold" style="width: 55.5%;">55.5% Cold Paid &amp; Creators (₹1.52L)</div>
+            </div>
+          </div>
+          <div class="shift-arrow">→</div>
+          <div>
+            <div class="shift-label-row">
+              <span style="color: var(--teal);">2026 BASE PLAN (₹3.50L)</span>
+              <span class="mono" style="color: var(--teal);">81.4% High-Trust Core</span>
+            </div>
+            <div class="stacked-track">
+              <div class="seg-trust" style="width: 81.4%;">81.4% Clubs, Referrals, Ambassadors &amp; Org (₹2.85L)</div>
+              <div class="seg-warm" style="width: 18.6%;">18.6% Warm (₹65k)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean 5 Ranked Bets Table -->
+        <div style="flex: 1; min-height: 0;">
+          <table class="bets-table">
+            <thead>
+              <tr>
+                <th style="width: 3.5%;">Rk</th>
+                <th style="width: 28%;">Strategy &amp; Why It Wins</th>
+                <th style="width: 11.5%;">Bet Call</th>
+                <th class="num" style="width: 8%;">Budget</th>
+                <th class="num" style="width: 7.5%;">Lift</th>
+                <th class="num" style="width: 6.5%;">CAC</th>
+                <th class="num" style="width: 5.5%;">ICE</th>
+                <th style="width: 13.5%;">Owner &amp; Window</th>
+                <th style="width: 16%;">Test Plan &amp; KPIs</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono" style="font-weight: 700; color: var(--teal);">01</td>
+                <td>
+                  <div class="bet-title">Club Squad Passes &amp; Metro Shuttles</div>
+                  Co-host 18 events with 25 college clubs via 5-person passes + feeder shuttles; solves no-shows (C04: <strong>91.7% show-up</strong>).
+                </td>
+                <td><span class="verdict-pill pill-green">Double Down</span><br /><span class="mono" style="font-size:8px; color:var(--muted);">C04 Channel</span></td>
+                <td class="num">₹95,000</td>
+                <td class="num" style="color:var(--teal); font-weight:700;">+1,150</td>
+                <td class="num">₹82.6</td>
+                <td class="num"><span class="score-badge">9.1</span><div class="score-bar-track"><div class="score-bar-fill" style="width:91%;"></div></div></td>
+                <td>Meera Iyer + 6 liaisons<br /><strong>Wks 1–8</strong> (MoUs Wk 3)</td>
+                <td>6-college South BLR pilot (≥25/club). KPIs: squad show-up %, CPR.</td>
+              </tr>
+              <tr>
+                <td class="mono" style="font-weight: 700; color: var(--teal);">02</td>
+                <td>
+                  <div class="bet-title">WhatsApp Referral Squads ("Bring 3")</div>
+                  1-tap share link on confirmation; unlock Fast-Track QR + food voucher only when 3 friends scan at gate (C05: <strong>₹69.1 CAC</strong>).
+                </td>
+                <td><span class="verdict-pill pill-green">Double Down</span><br /><span class="mono" style="font-size:8px; color:var(--muted);">C05 Channel</span></td>
+                <td class="num">₹62,000</td>
+                <td class="num" style="color:var(--teal); font-weight:700;">+880</td>
+                <td class="num">₹70.5</td>
+                <td class="num"><span class="score-badge">9.0</span><div class="score-bar-track"><div class="score-bar-fill" style="width:90%;"></div></div></td>
+                <td>Dev Malhotra + QR bot<br /><strong>Wks 2–10</strong></td>
+                <td>Wk 3 A/B on 400 regs (Fast-Track vs Voucher). KPIs: k-factor, fraud %.</td>
+              </tr>
+              <tr>
+                <td class="mono" style="font-weight: 700; color: var(--blue);">03</td>
+                <td>
+                  <div class="bet-title">Attendance-Linked Ambassador Pods</div>
+                  50 ambassadors (25 campuses) paid 40% on confirmed reg + <strong>60% strictly on gate scan</strong>—lifting C01's 81.3% show-up.
+                </td>
+                <td><span class="verdict-pill pill-blue">Optimize</span><br /><span class="mono" style="font-size:8px; color:var(--muted);">C01 Channel</span></td>
+                <td class="num">₹82,000</td>
+                <td class="num">+780</td>
+                <td class="num">₹105.1</td>
+                <td class="num"><span class="score-badge">8.1</span><div class="score-bar-track"><div class="score-bar-fill" style="width:81%; background: var(--blue);"></div></div></td>
+                <td>Meera Iyer + stipend pool<br /><strong>Wks 1–9</strong></td>
+                <td>2-wk sprint; replace bottom 30% Wk 3. KPIs: active pods %, show-up %.</td>
+              </tr>
+              <tr>
+                <td class="mono" style="font-weight: 700; color: var(--amber);">04</td>
+                <td>
+                  <div class="bet-title">Tech/Indie Communities &amp; SEO Hub</div>
+                  5 topic SEO pages (Hackathon, Pro-Night, Design) + capped ≤2-msg Discord/Meetup drops (C06+C07: <strong>360 vis / ₹30k</strong>).
+                </td>
+                <td><span class="verdict-pill pill-amber">Test Small</span><br /><span class="mono" style="font-size:8px; color:var(--muted);">C06 + C07</span></td>
+                <td class="num">₹46,000</td>
+                <td class="num">+540</td>
+                <td class="num">₹85.2</td>
+                <td class="num"><span class="score-badge">8.0</span><div class="score-bar-track"><div class="score-bar-fill" style="width:80%; background: var(--amber);"></div></div></td>
+                <td>Arjun (SEO) + Nisha<br /><strong>Wks 1–10</strong></td>
+                <td>Measure LP→reg % across 5 pages; ≤2 drops. KPIs: LP conv %, opt-out.</td>
+              </tr>
+              <tr class="cut-row">
+                <td class="mono" style="font-weight: 700; color: var(--crimson);">05</td>
+                <td>
+                  <div class="bet-title" style="color: #881337;">Cold Paid &amp; Macro-Creators → Warm Only</div>
+                  Cut cold ads &amp; flat retainers &gt;65%. Restrict strictly to LP-abandoner retargeting, 48h reminders &amp; CPA micro-creators (₹60/scan).
+                </td>
+                <td><span class="verdict-pill pill-red">Cut &gt;65%</span><br /><span class="mono" style="font-size:8px; color:var(--crimson);">C02+C03 (-57%)</span></td>
+                <td class="num" style="color: var(--crimson); font-weight: 700;">₹65,000</td>
+                <td class="num">+450</td>
+                <td class="num" style="color: var(--crimson); font-weight: 700;">₹144.4</td>
+                <td class="num"><span class="score-badge" style="color: var(--crimson);">5.7</span><div class="score-bar-track"><div class="score-bar-fill" style="width:57%; background: var(--crimson);"></div></div></td>
+                <td>Arjun + Nisha (CPA)<br /><strong>Wks 4–10</strong></td>
+                <td>7d ₹10k pixel test (≥2k pool). Kill at CPR &gt;₹135 or opt-out ≥8%.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom 3-Column Editorial Strip -->
+        <div class="bottom-strip-3">
+          <div>
+            <div class="micro-label">Where We Double Down (45% Spend)</div>
+            <p class="strip-copy">
+              Concentrating <strong>₹1,57,000</strong> into Bets #1 &amp; #2 (up from 18% share in 2025) drives <strong>~53% of target visitors</strong> at a blended <strong>₹77.3 CAC</strong> with built-in peer accountability.
+            </p>
+          </div>
+          <div>
+            <div class="micro-label" style="color: var(--crimson);">What We Reject (-₹87K Cut)</div>
+            <p class="strip-copy">
+              <strong>Zero cold broad Paid Social</strong> (₹273.5 CAC, 12.2% opt-out), <strong>zero flat creator retainers</strong> (₹337.1 CAC), and zero unattributable vanity impression buys.
+            </p>
+          </div>
+          <div>
+            <div class="micro-label">Overlap &amp; Dependency Controls</div>
+            <p class="strip-copy">
+              <strong>~8.5% overlap</strong> on 25 shared campuses governed by unique UTM/single-payout dedup; Bets #2 &amp; #5 rely on Wks 1–3 seed volume; 6 student liaisons offload Meera.
+            </p>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Ritesh Maurya · Prioritization: Weighted ICE + Capital Efficiency · Overlap &amp; Diminishing Returns Factored</span>
+          <span class="slide-num">2 / 3</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 03: LEADING INDICATORS, GATES & CLOSED-LOOP AI WORKFLOW       -->
+    <!-- =================================================================== -->
+    <section class="slide" id="slide-3">
+      <header class="hero-band">
+        <div class="hero-left">
+          <div class="hero-kicker">CampusFest Bengaluru · Challenge A · Experimentation &amp; AI Loop</div>
+          <h1 class="hero-title">How we know what's working</h1>
+          <p class="hero-sub">
+            Pre-committed decision gates eliminate sunk-cost bias—wired directly to our Live Growth Center &amp; Tool-Grounded AI Copilot
+          </p>
+        </div>
+        <div class="hero-kpis">
+          <div class="hero-kpi">
+            <div class="hero-kpi-label">Pacing Cadence</div>
+            <div class="hero-kpi-val">Daily</div>
+            <div class="hero-kpi-sub">Zero-leakage As-of check</div>
+          </div>
+          <div class="hero-kpi lime">
+            <div class="hero-kpi-label">Kill-Switch SLA</div>
+            <div class="hero-kpi-val">24–72h</div>
+            <div class="hero-kpi-sub">Auto-flagged on drift</div>
+          </div>
+        </div>
+      </header>
+
+      <div class="slide-canvas" style="gap: 12px;">
+        <!-- 5-Column Decision Gate Table -->
+        <div class="gates-wrap">
+          <table class="gates-table">
+            <thead>
+              <tr>
+                <th style="width: 17.5%;">Bet &amp; Core Risk</th>
+                <th style="width: 21.5%;">Early Signals (Weeks 1–4)</th>
+                <th style="width: 19.5%;">Scale Gate</th>
+                <th style="width: 19.5%;">Change / Pivot Gate</th>
+                <th style="width: 22%;">Hard Stop &amp; Drift Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div class="gate-bet">01. Club Squads</div>
+                  <div class="gate-risk">Risk: VTU exams, Sat transit</div>
+                </td>
+                <td>
+                  <span class="tag-win">WIN:</span> ≥8 MoUs in 14d, ≥20 regs/club (&lt;₹75 CPR)<br />
+                  <span class="tag-fail">FAIL:</span> &lt;10 regs or &gt;10% cancel Wk 4
+                </td>
+                <td>CPR ≤₹70 &amp; conf ≥90% → unlock +₹30k Metro shuttles.</td>
+                <td>Conf 78–89% → add 48h club leaderboard prize &amp; roll-call.</td>
+                <td><strong style="color:var(--crimson);">CAC &gt;₹135 or &lt;10 conf Wk 4</strong> → swap to waitlisted clubs + 1-day booth.</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="gate-bet">02. Referral Squads</div>
+                  <div class="gate-risk">Risk: Self-referral spam</div>
+                </td>
+                <td>
+                  <span class="tag-win">WIN:</span> k ≥0.45 in 7d &amp; ≥82% conf<br />
+                  <span class="tag-fail">FAIL:</span> Share &lt;12% or inv→reg &lt;25%
+                </td>
+                <td>k ≥0.45 &amp; CAC ≤₹75 → add "Bring 2" mid-tier sprint 14d pre-fest.</td>
+                <td>Share 12–20% → embed 1-tap WhatsApp card on confirmation.</td>
+                <td><strong style="color:var(--crimson);">Fraud &gt;15% or CAC &gt;₹115</strong> → gate payout on QR scan; use pit passes.</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="gate-bet">03. Ambassador Pods</div>
+                  <div class="gate-risk">Risk: Post-Wk 2 dormancy</div>
+                </td>
+                <td>
+                  <span class="tag-win">WIN:</span> ≥70% pods ≥8 conf in 14d<br />
+                  <span class="tag-fail">FAIL:</span> &gt;45% pods at 0 regs D14
+                </td>
+                <td>Top-quartile CAC &lt;₹90 → double campus booth &amp; merch kits.</td>
+                <td>Active pods 50–69% → pair lagging pods in weekly sprints.</td>
+                <td><strong style="color:var(--crimson);">CAC &gt;₹145 or opt-out &gt;6%</strong> → cut inactive Wk 3; fold into Bet #1.</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="gate-bet">04. Communities &amp; SEO</div>
+                  <div class="gate-risk">Risk: Search cap, group spam</div>
+                </td>
+                <td>
+                  <span class="tag-win">WIN:</span> LP→reg ≥14% &amp; opt-out &lt;4%<br />
+                  <span class="tag-fail">FAIL:</span> LP→start &lt;25% or opt-out &gt;6%
+                </td>
+                <td>CAC ≤₹85 &amp; opt-out &lt;4% → sponsor 10 BLR tech/indie Meetups.</td>
+                <td>High visits / low reg → cut mobile form from 7 to 3 fields.</td>
+                <td><strong style="color:var(--crimson);">Opt-out ≥8%</strong> → halt group blasts; shift to opt-in WhatsApp alerts.</td>
+              </tr>
+              <tr>
+                <td>
+                  <div class="gate-bet">05. Warm Retargeting</div>
+                  <div class="gate-risk">Risk: Ad fatigue / cold drift</div>
+                </td>
+                <td>
+                  <span class="tag-win">WIN:</span> Abandoner CPR ≤₹95, opt-out &lt;5%<br />
+                  <span class="tag-fail">FAIL:</span> CPR &gt;₹130 or opt-out ≥8% (5d)
+                </td>
+                <td>CAC ≤₹120 &amp; show-up ≥75% → +₹15k final-48h countdown boost.</td>
+                <td>CPR ₹100–₹130 → rotate club social proof; tighten 15km geo.</td>
+                <td><strong style="color:var(--crimson);">24h Kill: CPR &gt;₹135, CAC &gt;₹175, or opt-out ≥8%</strong> → shift cash to #1/#2.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Bottom 4-Step Closed-Loop Execution Architecture -->
+        <div>
+          <div class="sec-head" style="margin-bottom: 7px;">
+            <span class="micro-label" style="margin-bottom: 0;">Closed-Loop Operating System: Live Growth Center &amp; Grounded AI Copilot</span>
+            <span class="mono" style="font-size: 8.6px; color: var(--muted);">Companion Working Product (Part 2)</span>
+          </div>
+          <div class="loop-grid">
+            <div class="loop-step">
+              <div>
+                <div class="loop-kicker">01 · MEASURE</div>
+                <div class="loop-title">Zero-Leakage Funnel</div>
+                <p class="loop-desc">
+                  Tracks deduplicated external leads, net spend (with vendor credits), and <span class="mono">As-of Date</span> pacing without future leakage.
+                </p>
+              </div>
+              <div class="loop-out">Output: Clean daily CAC &amp; pacing</div>
+            </div>
+
+            <div class="loop-step">
+              <div>
+                <div class="loop-kicker">02 · DIAGNOSE</div>
+                <div class="loop-title">Auto Threshold Rules</div>
+                <p class="loop-desc">
+                  Flags every channel live against <strong>Scale (≤₹110 CAC, ≥80% show-up)</strong> vs <strong>Stop (&gt;₹200 CAC, &lt;65% show-up, ≥10% opt-out)</strong>.
+                </p>
+              </div>
+              <div class="loop-out">Output: Scale / Watch / Stop alerts</div>
+            </div>
+
+            <div class="loop-step">
+              <div>
+                <div class="loop-kicker">03 · ANALYZE (AI)</div>
+                <div class="loop-title">Tool-Grounded Copilot</div>
+                <p class="loop-desc">
+                  Gemini queries live state via deterministic tools, models 20% diminishing returns, and refuses to fabricate missing fields.
+                </p>
+              </div>
+              <div class="loop-out">Output: Audited shift scenarios</div>
+            </div>
+
+            <div class="loop-step dark">
+              <div>
+                <div class="loop-kicker">04 · EXECUTE</div>
+                <div class="loop-title">Human-Confirmed Loop</div>
+                <p class="loop-desc">
+                  Generates an interactive <strong>Action Proposal Card</strong>; clicking <strong>Approve &amp; Execute</strong> persists budget &amp; task changes live.
+                </p>
+              </div>
+              <div class="loop-out">Output: Persisted task &amp; budget shift</div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>Ritesh Maurya · CampusFest Bengaluru · Working Growth Center App &amp; README Submitted Alongside Deck</span>
+          <span class="slide-num">3 / 3</span>
+        </footer>
+      </div>
+    </section>
+  </body>
+</html>

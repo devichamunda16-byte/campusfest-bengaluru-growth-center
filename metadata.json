@@ -1,0 +1,6 @@
+{
+  "name": "CampusFest Bengaluru — Attendee Growth Center",
+  "description": "Attendee growth analytics dashboard, campaign execution manager, Bengaluru 2026 strategy simulator, and data-grounded AI Growth Copilot for CampusFest.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
